@@ -1,0 +1,20 @@
+{
+  "name": "chess-pieces",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:web": "pnpm --filter web run start",
+    "build:web": "pnpm --filter web run build",
+    "dev:emulators": "pnpm dlx firebase-tools emulators:start --only firestore,auth,hosting",
+    "dev:all": "concurrently -n WEB,FXN \"pnpm dev:web\"",
+    "deploy:hosting": "pnpm build:web && pnpm dlx firebase-tools deploy --only hosting",
+    "deploy": "pnpm build:web && pnpm dlx firebase-tools deploy --only hosting"
+  },
+  "keywords": [],
+  "devDependencies": { "concurrently": "^9.0.0" },
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.18.0"
+}
